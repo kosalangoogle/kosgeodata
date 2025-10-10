@@ -119,8 +119,17 @@ view: citibike_stations {
     description: "Unique identifier of a station."
     sql: ${TABLE}.station_id ;;
   }
+
+  dimension: stationgeo {
+    type: location
+    sql_latitude: ${latitude} ;;   # <-- Reference the existing dimension
+    sql_longitude: ${longitude} ;; # <-- Reference the existing dimension
+  }
+
   measure: count {
     type: count
     drill_fields: [name, short_name]
   }
+
+
 }
